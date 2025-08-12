@@ -1,16 +1,17 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
 using GadgetsOnline.Models;
 using GadgetsOnline.Services;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace GadgetsOnline.Controllers
 {
     public class StoreController : Controller
     {
-        Inventory inventory;       
+        Inventory inventory;
 
         // GET: Store
         public ActionResult Index()
@@ -18,9 +19,9 @@ namespace GadgetsOnline.Controllers
             return View();
         }
 
-        [ChildActionOnly]
+        // This method is now a regular action that returns a partial view
         public ActionResult CategoryMenu()
-        {         
+        {
             inventory = new Inventory();
             var categories = inventory.GetAllCategories();
             return PartialView(categories);

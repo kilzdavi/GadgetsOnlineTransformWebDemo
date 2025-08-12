@@ -1,10 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
 using GadgetsOnline.Models;
 using GadgetsOnline.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
+
+
 
 namespace GadgetsOnline.Controllers
 {
@@ -33,14 +36,13 @@ namespace GadgetsOnline.Controllers
         }
 
         [HttpPost]
-        public ActionResult AddressAndPayment(FormCollection values)
+        public ActionResult AddressAndPayment(IFormCollection values)
         {
             var order = new Order();
-            TryUpdateModel(order);
+            TryUpdateModelAsync(order).Wait();
 
             try
             {
-
                 order.Username = "Anonymous";
                 order.OrderDate = DateTime.Now;
 
