@@ -14,13 +14,18 @@ namespace GadgetsOnline.Controllers
 {
     public class ShoppingCartController : Controller
     {
-
+        private readonly GadgetsOnlineEntities _dbContext;
         Inventory inventory;
+
+        public ShoppingCartController(GadgetsOnlineEntities dbContext)
+        {
+            _dbContext = dbContext;
+        }
 
         // GET: ShoppingCart
         public ActionResult Index()
         {
-            var cart = ShoppingCart.GetCart(this.HttpContext);
+            var cart = ShoppingCart.GetCart(this.HttpContext, _dbContext);
             // Set up our ViewModel
             var viewModel = new ShoppingCartViewModel
             {
@@ -32,9 +37,9 @@ namespace GadgetsOnline.Controllers
         }
 
         public ActionResult AddToCart(int id)
-        {            
-            var cart = ShoppingCart.GetCart(this.HttpContext);
-            
+        {
+            var cart = ShoppingCart.GetCart(this.HttpContext, _dbContext);
+
             cart.AddToCart(id);
 
             // Go back to the main store page for more shopping
@@ -43,9 +48,9 @@ namespace GadgetsOnline.Controllers
 
         public ActionResult RemoveFromCart(int id)
         {
-            var cart = ShoppingCart.GetCart(this.HttpContext);
+            var cart = ShoppingCart.GetCart(this.HttpContext, _dbContext);
             int itemCount = cart.RemoveFromCart(id);
-            inventory = new Inventory();
+            inventory = new Inventory(_dbContext);
             var productName = inventory.GetProductNameById(id);
 
             // Display the confirmation message
@@ -57,7 +62,7 @@ namespace GadgetsOnline.Controllers
                 ItemCount = itemCount,
                 DeleteId = id
             };
-            return RedirectToAction("Index");            
+            return RedirectToAction("Index");
         }
 
     }

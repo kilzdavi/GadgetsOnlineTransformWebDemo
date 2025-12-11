@@ -3,6 +3,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using GadgetsOnline.Services;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.HttpsPolicy;
@@ -11,6 +12,9 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using GadgetsOnline.Models;
+using Microsoft.EntityFrameworkCore;
+
 
     namespace GadgetsOnline
     {
@@ -20,18 +24,16 @@ using Microsoft.Extensions.Logging;
             {
                 var builder = WebApplication.CreateBuilder(args);
 
-                // Add connection strings from Web.config
-                builder.Configuration.AddInMemoryCollection(new Dictionary<string, string>
-                {
-                    ["ConnectionStrings:GadgetsOnlineEntities"] = "Data Source=(localdb)\\MSSQLLocalDb;Initial Catalog=GadgetsOnlineDB;Integrated Security=SSPI"
-                });
-
                 // Store configuration in static ConfigurationManager
                 ConfigurationManager.Configuration = builder.Configuration;
 
                 // Add services to the container (formerly ConfigureServices)
                 builder.Services.AddControllersWithViews();
-                //Added Services
+                builder.Services.AddSession();
+                builder.Services.AddDbContext<GadgetsOnlineEntities>(options =>
+                    options.UseSqlServer(builder.Configuration.GetConnectionString("GadgetsOnlineEntities")));
+                builder.Services.AddScoped<Inventory>();
+                builder.Services.AddScoped<OrderProcessing>();
 
                 var app = builder.Build();
 
@@ -53,6 +55,7 @@ using Microsoft.Extensions.Logging;
                 //Added Middleware
 
                 app.UseRouting();
+                app.UseSession();
 
                 app.UseAuthorization();
 

@@ -9,15 +9,20 @@ namespace GadgetsOnline.Services
 {
     public class ShoppingCart
     {
-        GadgetsOnlineEntities store = new GadgetsOnlineEntities();
+        private readonly GadgetsOnlineEntities store;
         string ShoppingCartId { get; set; }
+
+        public ShoppingCart(GadgetsOnlineEntities context)
+        {
+            store = context;
+        }
 
         public const string CartSessionKey = "CartId";
 
-        public static ShoppingCart GetCart(HttpContext context)
+        public static ShoppingCart GetCart(HttpContext httpContext, GadgetsOnlineEntities dbContext)
         {
-            var cart = new ShoppingCart();
-            cart.ShoppingCartId = cart.GetCartId(context);
+            var cart = new ShoppingCart(dbContext);
+            cart.ShoppingCartId = cart.GetCartId(httpContext);
             return cart;
         }
 

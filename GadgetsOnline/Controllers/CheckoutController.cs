@@ -13,14 +13,11 @@ namespace GadgetsOnline.Controllers
 {
     public class CheckoutController : Controller
     {
-        OrderProcessing orderProcessing;
-        private OrderProcessing GetOrderProcess()
+        private readonly OrderProcessing orderProcessing;
+
+        public CheckoutController(OrderProcessing orderProcessing)
         {
-            if (this.orderProcessing == null)
-            {
-                this.orderProcessing = new OrderProcessing();
-            }
-            return this.orderProcessing;
+            this.orderProcessing = orderProcessing;
         }
 
         // GET: Checkout
@@ -48,7 +45,7 @@ TryUpdateModelAsync(order);
                 order.Username = "Anonymous";
                 order.OrderDate = DateTime.Now;
 
-                bool result = GetOrderProcess().ProcessOrder(order, this.HttpContext);
+                bool result = orderProcessing.ProcessOrder(order, this.HttpContext);
 
                 return RedirectToAction("Complete",
                     new { id = order.OrderId });
