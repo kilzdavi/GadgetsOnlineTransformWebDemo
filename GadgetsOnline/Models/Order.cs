@@ -1,12 +1,13 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace GadgetsOnline.Models
 {
 
-    [Bind(Exclude = "OrderId")]
+    [Bind(nameof(FirstName), nameof(LastName), nameof(Address), nameof(City), nameof(State), nameof(PostalCode), nameof(Country), nameof(Phone), nameof(Email))]
     public class Order
     {
         [ScaffoldColumn(false)]
