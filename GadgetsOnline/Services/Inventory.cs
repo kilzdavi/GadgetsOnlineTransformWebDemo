@@ -3,13 +3,29 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using GadgetsOnline.Models;
+<<<<<<< Updated upstream
 using Microsoft.EntityFrameworkCore;
+=======
+using Microsoft.Extensions.Configuration;
+>>>>>>> Stashed changes
 
 namespace GadgetsOnline.Services
 {
     public class Inventory
     {
+<<<<<<< Updated upstream
         private readonly GadgetsOnlineEntities store;
+=======
+        GadgetsOnlineEntities store;
+        
+        public Inventory()
+        {
+            var connectionString = ConfigurationManager.Configuration?.GetConnectionString("GadgetsOnlineEntities");
+            store = !string.IsNullOrEmpty(connectionString) 
+                ? new GadgetsOnlineEntities(connectionString) 
+                : new GadgetsOnlineEntities();
+        }
+>>>>>>> Stashed changes
 
         // Constructor that accepts DbContext via dependency injection
         public Inventory(GadgetsOnlineEntities context)
