@@ -35,6 +35,18 @@ using Microsoft.EntityFrameworkCore;
                 builder.Services.AddScoped<Inventory>();
                 builder.Services.AddScoped<OrderProcessing>();
 
+                // Add CORS policy for React Vite dev server
+                builder.Services.AddCors(options =>
+                {
+                    options.AddPolicy("ReactDevPolicy", policy =>
+                    {
+                        policy.WithOrigins("http://localhost:3000")
+                              .AllowAnyHeader()
+                              .AllowAnyMethod()
+                              .AllowCredentials();
+                    });
+                });
+
                 var app = builder.Build();
 
                 // Configure the HTTP request pipeline (formerly Configure method)
@@ -57,7 +69,13 @@ using Microsoft.EntityFrameworkCore;
                 app.UseRouting();
                 app.UseSession();
 
+                // Enable CORS for React frontend
+                app.UseCors("ReactDevPolicy");
+
                 app.UseAuthorization();
+
+                // Map API controllers (attribute-routed)
+                app.MapControllers();
 
                 app.MapControllerRoute(
                     name: "default",

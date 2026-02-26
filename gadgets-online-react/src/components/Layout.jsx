@@ -1,6 +1,7 @@
 import { Link, Outlet } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import CategoryMenu from './CategoryMenu';
+import logoImg from '../assets/images/logo.png';
 
 function Layout() {
   const { isAuthenticated, username } = useSelector((state) => state.auth);
@@ -9,7 +10,7 @@ function Layout() {
     <div className="font-sans text-sm bg-white px-[6%]">
       {/* Header - replaces #header from _Layout.cshtml */}
       <div className="float-left w-full border-b border-dotted border-primary mb-2.5 mt-2.5">
-        <h1 className="text-lg float-left bg-no-repeat pl-[85px] pt-[45px] pb-[5px]" style={{ backgroundImage: 'url(/src/assets/images/logo.png)' }}>
+        <h1 className="text-lg float-left bg-no-repeat pl-[85px] pt-[45px] pb-[5px]" style={{ backgroundImage: `url(${logoImg})` }}>
           <Link to="/" className="text-primary no-underline font-bold">
             Welcome to Gadgets Online!
           </Link>
