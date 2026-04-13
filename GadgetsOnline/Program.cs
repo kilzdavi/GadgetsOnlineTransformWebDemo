@@ -28,7 +28,11 @@ using Microsoft.EntityFrameworkCore;
                 ConfigurationManager.Configuration = builder.Configuration;
 
                 // Add services to the container (formerly ConfigureServices)
-                builder.Services.AddControllersWithViews();
+                builder.Services.AddControllersWithViews()
+                    .AddJsonOptions(options =>
+                    {
+                        options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+                    });
                 builder.Services.AddSession();
                 builder.Services.AddDbContext<GadgetsOnlineEntities>(options =>
                     options.UseSqlServer(builder.Configuration.GetConnectionString("GadgetsOnlineEntities")));
