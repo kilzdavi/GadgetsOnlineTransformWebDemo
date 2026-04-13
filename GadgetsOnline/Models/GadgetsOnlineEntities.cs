@@ -1,12 +1,11 @@
-﻿using System.Data.Entity;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace GadgetsOnline.Models
 {
     public class GadgetsOnlineEntities : DbContext
     {
-        public GadgetsOnlineEntities() : base("Name=GadgetsOnlineEntities")
+        public GadgetsOnlineEntities(DbContextOptions<GadgetsOnlineEntities> options) : base(options)
         {
-            Database.SetInitializer(new GadgetsOnlineDBInitializer());
         }
         public DbSet<Product> Products { get; set; }
         public DbSet<Category> Categories { get; set; }

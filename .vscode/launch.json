@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C# Backend",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-backend",
+      "program": "${workspaceFolder}/GadgetsOnline/bin/Debug/net10.0/GadgetsOnline",
+      "args": [],
+      "cwd": "${workspaceFolder}/GadgetsOnline",
+      "env": {
+        "ASPNETCORE_URLS": "http://localhost:5000",
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    {
+      "name": "React Frontend",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "start-react",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}/gadgets-online-react/src"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack (React + C#)",
+      "configurations": ["C# Backend", "React Frontend"]
+    }
+  ]
+}

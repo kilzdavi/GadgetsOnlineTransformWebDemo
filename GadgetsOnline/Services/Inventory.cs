@@ -3,18 +3,25 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using GadgetsOnline.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace GadgetsOnline.Services
 {
     public class Inventory
     {
-        GadgetsOnlineEntities store = new GadgetsOnlineEntities();
+        private readonly GadgetsOnlineEntities store;
 
-        public List<Product> GetBestSellers(int count) 
+        // Constructor that accepts DbContext via dependency injection
+        public Inventory(GadgetsOnlineEntities context)
+        {
+            store = context ?? throw new ArgumentNullException(nameof(context));
+        }
+
+        public List<Product> GetBestSellers(int count)
         {
             return store.Products
                     .Take(count)
-                    .ToList();                                            
+                    .ToList();
         }
 
         public List<Category> GetAllCategories()
@@ -32,6 +39,7 @@ namespace GadgetsOnline.Services
         public Product GetProductById(int id)
         {
             return store.Products
+                   .Include(p => p.Category)
                    .Where(p => p.ProductId == id)
                    .FirstOrDefault();
         }

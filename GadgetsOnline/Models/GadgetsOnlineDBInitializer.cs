@@ -1,12 +1,10 @@
-﻿using System.Collections.Generic;
-using System.Data.Entity;
-
+using System.Collections.Generic;
 
 namespace GadgetsOnline.Models
 {
-    public class GadgetsOnlineDBInitializer : DropCreateDatabaseIfModelChanges<GadgetsOnlineEntities>
+    public class GadgetsOnlineDBInitializer
     {
-        protected override void Seed(GadgetsOnlineEntities context)
+        public static void Seed(GadgetsOnlineEntities context)
         {
             IList<Category> categories = new List<Category>
             {
@@ -37,8 +35,7 @@ namespace GadgetsOnline.Models
 
             };
             context.Products.AddRange(products);
-
-            base.Seed(context);
+            context.SaveChanges();
         }
     }
 }

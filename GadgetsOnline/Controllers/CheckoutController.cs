@@ -1,23 +1,23 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
 using GadgetsOnline.Models;
 using GadgetsOnline.Services;
+using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Http;
+
 
 namespace GadgetsOnline.Controllers
 {
     public class CheckoutController : Controller
     {
-        OrderProcessing orderProcessing;
-        private OrderProcessing GetOrderProcess()
+        private readonly OrderProcessing orderProcessing;
+
+        public CheckoutController(OrderProcessing orderProcessing)
         {
-            if (this.orderProcessing == null)
-            {
-                this.orderProcessing = new OrderProcessing();
-            }
-            return this.orderProcessing;
+            this.orderProcessing = orderProcessing;
         }
 
         // GET: Checkout
@@ -36,7 +36,8 @@ namespace GadgetsOnline.Controllers
         public ActionResult AddressAndPayment(FormCollection values)
         {
             var order = new Order();
-            TryUpdateModel(order);
+            /* Added by CTA: This updated method might require the parameters to be re-organized */
+TryUpdateModelAsync(order);
 
             try
             {
@@ -44,7 +45,7 @@ namespace GadgetsOnline.Controllers
                 order.Username = "Anonymous";
                 order.OrderDate = DateTime.Now;
 
-                bool result = GetOrderProcess().ProcessOrder(order, this.HttpContext);
+                bool result = orderProcessing.ProcessOrder(order, this.HttpContext);
 
                 return RedirectToAction("Complete",
                     new { id = order.OrderId });

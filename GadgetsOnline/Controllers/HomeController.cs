@@ -1,19 +1,24 @@
-﻿using GadgetsOnline.Services;
+using GadgetsOnline.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace GadgetsOnline.Controllers
 {
     public class HomeController : Controller
     {
-        Inventory inventory;        
+        private readonly Inventory inventory;
+
+        public HomeController(Inventory inventory)
+        {
+            this.inventory = inventory;
+        }
 
         public ActionResult Index()
-        {            
-            inventory = new Inventory();
+        {
             var products = inventory.GetBestSellers(6);
             return View(products);
         }
